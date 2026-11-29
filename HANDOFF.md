@@ -47,7 +47,7 @@ Règles :
 | 2 | `complements/chap2-architecture-systemes.md` | ✅ fait (inclut un feu piéton en C) |
 | 3 | `complements/chap3-robotique.md` | ✅ fait (formules vérifiées par calcul) |
 | 4 | `complements/chap4-programmation.md` | ✅ fait |
-| 5 | `complements/chap5-arduino.md` + `arduino/` | ⬜ à faire |
+| 5 | `complements/chap5-arduino.md` + `arduino/` | ✅ fait (4 sketches, syntaxe vérifiée par compilation sur une maquette de l'API Arduino) |
 | 6 | `complements/chap6-raspberry-pi.md` + `raspberry/` | ⬜ à faire |
 | 7 | `complements/chap7-nouvelles-approches.md` | ⬜ à faire |
 
@@ -88,13 +88,13 @@ Règles :
 - [x] 13 : suivi de ligne sans table de vérité ni code
 
 ### Chap. 5 (14 diapos)
-- [ ] 3-5 : architecture du microcontrôleur, diagramme de l'ATmega328 (illisible), carte Uno : schémas sans légende
-- [ ] 7 : famille Arduino sans explication (légendes douteuses)
-- [ ] 8 : IDE et structure d'un programme sans explication
-- [ ] 9-10 : LED sans calcul de résistance ni explication du câblage
-- [ ] 11-12 : HC-SR04 sans câblage ni explication du calcul de distance
-- [ ] 13 : servomoteur sans câblage (commentaire « broche PWM » imprécis)
-- [ ] 14 : mini-projet : cahier des charges seul ; manque câblage L298N, algorithme, code complet
+- [x] 3-5 : architecture du microcontrôleur, diagramme de l'ATmega328 (illisible), carte Uno : schémas sans légende
+- [x] 7 : famille Arduino sans explication (légendes douteuses)
+- [x] 8 : IDE et structure d'un programme sans explication
+- [x] 9-10 : LED sans calcul de résistance ni explication du câblage
+- [x] 11-12 : HC-SR04 sans câblage ni explication du calcul de distance
+- [x] 13 : servomoteur sans câblage (commentaire « broche PWM » imprécis)
+- [x] 14 : mini-projet : cahier des charges seul ; manque câblage L298N, algorithme, code complet
 
 ### Chap. 6 et 7 (14 diapos)
 - [ ] 2 : doublon du chap. 5 (mini-projet)
@@ -112,7 +112,7 @@ Règles :
 
 ## 6. Prochaines étapes (dans l'ordre)
 
-1. Rédiger les chapitres restants du tableau de la section 4.
+1. Rédiger les chapitres restants du tableau de la section 4 (chap. 6 puis 7).
 2. Relecture croisée : cohérence des broches, des formules et du vocabulaire entre chapitres.
 3. Demander à l'étudiant quel format final il veut pour les diapos complétées (PDF complet, PPTX, ou compléments à imprimer).
 4. Flashcards interactives et quiz progressif à partir des compléments.
@@ -123,3 +123,4 @@ Règles :
 - 2026-11-29 (Claude Sonnet 5.5) : lecture des 8 PDF, inventaire visuel de toutes les diapos, création de ce dossier de relais.
 - 2026-11-29 (Claude Sonnet 5.5) : chapitres 1 et 2 rédigés et poussés.
 - 2026-11-29 (Claude Sonnet 5.5) : chapitres 3 et 4 rédigés. **Brochage de référence du mini-projet (chap. 5) : L298N ENA=5, IN1=2, IN2=4, ENB=6, IN3=7, IN4=8 ; HC-SR04 TRIG=9, ECHO=10 ; capteurs IR de ligne 11 et 12.** Le chap. 4 y renvoie : le chap. 5 doit définir `initMoteurs()`, `avancer()`, `reculer()`, `tournerGauche()`, `tournerDroite()`, `arreter()`.
+- 2026-11-29 (Claude Sonnet 5.5) : chapitre 5 rédigé (`complements/chap5-arduino.md`) et 4 sketches dans `arduino/` : `led_clignotante`, `hc_sr04`, `servo_balayage`, `mini_projet_robot`. Le mini-projet définit `initMoteurs()`, `avancer()`, `reculer()`, `tournerGauche()`, `tournerDroite()`, `arreter()` avec le brochage de référence. **Points à connaître pour la suite :** (1) corrections signalées dans le chap. 5 : étiquette « Bus de données » en double (diapo 3), EEPROM rangée avec la mémoire de programme (diapo 3), photo « Arduino Uno » qui est en fait l'Esplora (diapo 7), commentaire « broche PWM » du servo (diapo 13) ; (2) la carte « Arduino V2 » de la diapo 7 n'est pas identifiée avec certitude (marquée à vérifier) ; (3) les sketches n'ont pas été testés sur une vraie carte, seulement compilés en syntaxe sur une maquette. Le Raspberry Pi (chap. 6) travaille en 3,3 V : renvoyer au diviseur de tension de `ECHO` mentionné diapo 11 du chap. 5.
