@@ -43,8 +43,8 @@ Règles :
 
 | Chap. | Fichier | Statut |
 |---|---|---|
-| 1 | `complements/chap1-definitions-automatisme.md` | ⬜ à faire |
-| 2 | `complements/chap2-architecture-systemes.md` | ⬜ à faire |
+| 1 | `complements/chap1-definitions-automatisme.md` | ✅ fait |
+| 2 | `complements/chap2-architecture-systemes.md` | ✅ fait (inclut un feu piéton en C) |
 | 3 | `complements/chap3-robotique.md` | ⬜ à faire |
 | 4 | `complements/chap4-programmation.md` | ⬜ à faire |
 | 5 | `complements/chap5-arduino.md` + `arduino/` | ⬜ à faire |
@@ -54,23 +54,23 @@ Règles :
 ## 5. Inventaire des trous, diapo par diapo
 
 ### Chap. 1 (18 diapos)
-- [ ] 10 : schéma de la structure d'un système automatisé flou
-- [ ] 11 : boucle ouverte, « Fonctionnement : » vide + schéma flou
-- [ ] 12 : boucle fermée, « Fonctionnement : » vide + schéma flou et tronqué (« propreté désirée » coupé)
-- [ ] 14 : tableau de 37 modules sans légende ni explication (mélange capteurs et actionneurs)
-- [ ] 15 : pré-actionneurs : images sans texte
-- [ ] 16 : actionneurs : image sans texte (légendes en partie en arabe)
-- [ ] 18 : PID, feedback, top-down, bottom-up et API cités mais jamais définis
+- [x] 10 : schéma de la structure d'un système automatisé flou
+- [x] 11 : boucle ouverte, « Fonctionnement : » vide + schéma flou
+- [x] 12 : boucle fermée, « Fonctionnement : » vide + schéma flou et tronqué (« propreté désirée » coupé)
+- [x] 14 : tableau de 37 modules sans légende ni explication (mélange capteurs et actionneurs)
+- [x] 15 : pré-actionneurs : images sans texte
+- [x] 16 : actionneurs : image sans texte (légendes en partie en arabe)
+- [x] 18 : PID, feedback, top-down, bottom-up et API cités mais jamais définis
 - Correction : le servomoteur est un **actionneur** (le cahier le range à tort sous pré-actionneurs)
 
 ### Chap. 2 (18 diapos)
-- [ ] 3-4 : logique séquentielle sans exemple ni bascules ; « circuits usuels » (additionneur, multiplexeur…) cités sans contenu
-- [ ] absente : méthode des tableaux de Karnaugh (citée en 4 et 8)
-- [ ] 6 : lois de De Morgan absentes
-- [ ] 11 : règles du GRAFCET en texte minuscule ; règle 5 absente
-- [ ] 12 : feu piéton : étapes numérotées 1-2-3 mais « retour à l'étape 0 » (correction)
-- [ ] 14-15 : schémas d'un API sans explication
-- [ ] 16 : langages de programmation des API absents
+- [x] 3-4 : logique séquentielle sans exemple ni bascules ; « circuits usuels » (additionneur, multiplexeur…) cités sans contenu
+- [x] absente : méthode des tableaux de Karnaugh (citée en 4 et 8)
+- [x] 6 : lois de De Morgan absentes
+- [x] 11 : règles du GRAFCET en texte minuscule ; règle 5 absente
+- [x] 12 : feu piéton : étapes numérotées 1-2-3 mais « retour à l'étape 0 » (correction)
+- [x] 14-15 : schémas d'un API sans explication
+- [x] 16 : langages de programmation des API absents
 - Doublons : 2 et 18 (sommaires)
 
 ### Chap. 3 (12 diapos)
@@ -121,3 +121,4 @@ Règles :
 ## 7. Journal
 
 - 2026-11-29 (Claude Sonnet 5.5) : lecture des 8 PDF, inventaire visuel de toutes les diapos, création de ce dossier de relais.
+- 2026-11-29 (Claude Sonnet 5.5) : chapitres 1 et 2 rédigés et poussés.
