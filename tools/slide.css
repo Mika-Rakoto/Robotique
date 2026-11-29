@@ -1,0 +1,75 @@
+/* Pages de complément : même format (4:3, 720 x 540 pt) et même palette que les diapos du cours. */
+@page { size: 960px 720px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #1d1c42; }
+body { font-family: "Montserrat", "Carlito", "DejaVu Sans", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+#src { display: none; }
+
+.slide {
+  width: 960px; height: 720px; position: relative; overflow: hidden;
+  break-after: page; page-break-after: always;
+  background:
+    radial-gradient(ellipse 85% 70% at 50% 18%, #7795b9 0%, #4e6084 42%, #2c2f52 74%, #110d2e 100%);
+  color: #fff;
+}
+.slide:last-child { break-after: auto; page-break-after: auto; }
+/* filets de circuit imprimé sur les bords, comme les diapos d'origine */
+.slide::before, .slide::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 56px; opacity: .55;
+  background-repeat: no-repeat; background-size: 100% 100%;
+}
+.slide::before {
+  left: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 720' fill='none' stroke='%23b9c7e6' stroke-width='1.6'><path d='M14 0V230l14 14v150l-14 14v110'/><path d='M34 0V120l12 12v200'/><path d='M8 480v240'/><circle cx='14' cy='252' r='6'/><circle cx='34' cy='140' r='5'/><circle cx='8' cy='470' r='6'/><circle cx='46' cy='350' r='5'/></svg>");
+}
+.slide::after {
+  right: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 720' fill='none' stroke='%23b9c7e6' stroke-width='1.6'><path d='M42 0V180l-12 12v180'/><path d='M22 640V430l12-12'/><path d='M48 720V560'/><circle cx='42' cy='188' r='6'/><circle cx='22' cy='650' r='6'/><circle cx='34' cy='410' r='5'/></svg>");
+}
+
+.kicker {
+  position: absolute; left: 96px; top: 44px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: #ffe28a; font-weight: 600;
+}
+.kicker b { background: #ffbc01; color: #1d1c42; padding: 2px 8px; border-radius: 4px; margin-right: 8px; letter-spacing: .06em; }
+.bar {
+  position: absolute; left: 96px; top: 68px; width: 770px; height: 50px; background: #fdbb0f;
+  display: flex; align-items: center; padding: 0 16px;
+}
+.bar span { color: #fff; font-weight: 700; text-transform: uppercase; font-size: 22px; white-space: nowrap; text-shadow: 0 1px 1px rgba(0,0,0,.25); }
+.why { position: absolute; left: 96px; top: 124px; width: 770px; font-size: 12.5px; font-style: italic; color: #d8e2ff; }
+.num { position: absolute; right: 84px; bottom: 16px; font-size: 12px; color: #cdd8f5; }
+
+.body {
+  position: absolute; left: 96px; right: 94px; top: 154px; bottom: 44px; overflow: hidden;
+  font-size: 16px; line-height: 1.38; color: #fff;
+}
+.body > :first-child { margin-top: 0; }
+.body p { margin: 0 0 9px; }
+.body h3, .body h4 { margin: 12px 0 6px; color: #ffd447; font-weight: 700; font-size: 17.5px; line-height: 1.25; }
+.body h4 { font-size: 16.5px; color: #ffe9a6; }
+.body strong { color: #ffd447; font-weight: 700; }
+.body em { color: #e4ecff; }
+.body ul, .body ol { margin: 0 0 9px; padding-left: 24px; }
+.body li { margin: 0 0 4px; }
+.body li::marker { color: #ffbc01; font-weight: 700; }
+.body li > ul, .body li > ol { margin: 4px 0 2px; }
+.body code {
+  font-family: "DejaVu Sans Mono", monospace; font-size: .86em; background: rgba(255,255,255,.14);
+  color: #ffe9a6; padding: 1px 5px; border-radius: 4px;
+}
+.body pre {
+  margin: 0 0 10px; background: rgba(8,10,35,.62); border: 1px solid rgba(255,255,255,.22); border-radius: 8px;
+  padding: 10px 14px; font-size: 12.5px; line-height: 1.34; white-space: pre-wrap; word-break: break-word; color: #e8edff;
+}
+.body pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.body table { width: 100%; border-collapse: collapse; margin: 2px 0 10px; font-size: 13.5px; line-height: 1.3; }
+.body th { background: #fdbb0f; color: #1d1c42; text-align: left; padding: 5px 8px; border: 1px solid rgba(255,255,255,.35); font-weight: 700; }
+.body td { padding: 4px 8px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.07); vertical-align: top; }
+.body tr:nth-child(even) td { background: rgba(255,255,255,.12); }
+.body blockquote { margin: 0 0 9px; padding: 6px 12px; border-left: 4px solid #ffbc01; background: rgba(255,255,255,.1); border-radius: 0 6px 6px 0; }
+.body hr { display: none; }
+.diagram { background: #fff; border-radius: 10px; padding: 8px 10px; margin: 2px 0 10px; text-align: center; }
+.diagram img { max-width: 100%; max-height: 330px; width: auto; height: auto; display: inline-block; }
+.math { display: block; text-align: center; margin: 4px 0 10px; font-size: 18px; color: #ffe9a6; }
+.ov { text-decoration: overline; text-decoration-thickness: 1.5px; }

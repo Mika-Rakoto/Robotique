@@ -114,9 +114,10 @@ Règles :
 
 1. ~~Rédiger les chapitres restants (chap. 6 puis 7).~~ Fait : les 7 chapitres sont rédigés.
 2. Relecture croisée : cohérence des broches, des formules et du vocabulaire entre chapitres. *Début fait : les broches ENA/ENB/IN1-4, TRIG/ECHO sont identiques dans les chap. 4, 5, 6 et dans les 5 sketches ; les 11 schémas Mermaid des chap. 5 à 7 se rendent. Reste à relire les chap. 1 à 4 avec un œil neuf, et à demander à l'étudiant de relire les points « à vérifier ».*
-3. Demander à l'étudiant quel format final il veut pour les diapos complétées (PDF complet, PPTX, ou compléments à imprimer).
-4. Flashcards interactives et quiz progressif à partir des compléments.
-5. Traiter les TD/devoirs/examen quand ils sont fournis.
+3. ~~Format final~~ **Décidé par l'étudiant : le PDF complet, en ne modifiant que le strict nécessaire des PDF d'origine.** Les diapos restent intactes ; on insère des pages de complément (même format 4:3, même palette) juste après la diapo concernée. Voir section 8.
+4. Contrôle visuel de toutes les pages de complément générées (chap. 1 à 7), correction des défauts de mise en page (voir section 8, « État »).
+5. Flashcards interactives et quiz progressif à partir des compléments (non demandé pour l'instant ; ne le faire que si l'étudiant le redemande).
+6. Traiter les TD/devoirs/examen quand ils sont fournis.
 
 ## 7. Journal
 
@@ -125,3 +126,29 @@ Règles :
 - 2026-11-29 (Claude Sonnet 5.5) : chapitres 3 et 4 rédigés. **Brochage de référence du mini-projet (chap. 5) : L298N ENA=5, IN1=2, IN2=4, ENB=6, IN3=7, IN4=8 ; HC-SR04 TRIG=9, ECHO=10 ; capteurs IR de ligne 11 et 12.** Le chap. 4 y renvoie : le chap. 5 doit définir `initMoteurs()`, `avancer()`, `reculer()`, `tournerGauche()`, `tournerDroite()`, `arreter()`.
 - 2026-11-29 (Claude Sonnet 5.5) : chapitre 5 rédigé (`complements/chap5-arduino.md`) et 4 sketches dans `arduino/` : `led_clignotante`, `hc_sr04`, `servo_balayage`, `mini_projet_robot`. Le mini-projet définit `initMoteurs()`, `avancer()`, `reculer()`, `tournerGauche()`, `tournerDroite()`, `arreter()` avec le brochage de référence. **Points à connaître pour la suite :** (1) corrections signalées dans le chap. 5 : étiquette « Bus de données » en double (diapo 3), EEPROM rangée avec la mémoire de programme (diapo 3), photo « Arduino Uno » qui est en fait l'Esplora (diapo 7), commentaire « broche PWM » du servo (diapo 13) ; (2) la carte « Arduino V2 » de la diapo 7 n'est pas identifiée avec certitude (marquée à vérifier) ; (3) les sketches n'ont pas été testés sur une vraie carte, seulement compilés en syntaxe sur une maquette. Le Raspberry Pi (chap. 6) travaille en 3,3 V : renvoyer au diviseur de tension de `ECHO` mentionné diapo 11 du chap. 5.
 - 2026-11-29 (Claude Sonnet 5.5) : chapitres 6 et 7 rédigés. Chap. 6 : `complements/chap6-raspberry-pi.md`, scripts `raspberry/` (`led_clignotante.py`, `bouton_led.py`, `camera_opencv.py`, `detection_couleur.py`, `robot_web/app.py`) et `arduino/esclave_serie/esclave_serie.ino` (Arduino esclave : ordres A/R/G/D/S par série, arrêt si aucun ordre pendant 500 ms, arrêt si obstacle < 15 cm). Chap. 7 : `complements/chap7-nouvelles-approches.md` et `simulations/` (`essaim_consensus.py`, `jumeau_numerique.py`, exécutés : l'essaim converge, la panne du jumeau est détectée 10 s après son début). **Corrections signalées** : « Raspbian » devenu Raspberry Pi OS (chap. 6, diapo 4) ; broche 28 légendée GPIO07 au lieu de GPIO1 (diapo 9) ; l'image « swarm » montre des robots d'entrepôt, en général coordonnés par un serveur central (chap. 7, diapo 13). **Vérifications faites** : scripts Python compilés, détection de couleur testée sur des images de synthèse, routes Flask testées avec le client de test (mode simulation, sans Arduino), 5 sketches Arduino compilés en syntaxe sur une maquette de l'API. **Non testé sur du vrai matériel** : câblage, caméra, Arduino, `gpiozero` et `pyserial` (non installés dans l'environnement de travail). Points marqués « à vérifier » : modèle de la carte « Arduino V2 » (chap. 5), années et processeurs de la famille Raspberry Pi, références juridiques (chap. 7), normes ISO des cobots, `Picamera2` et `RPi.GPIO` selon la version du système. **Reste à faire** : choisir avec l'étudiant le format final (PDF complet, PPTX ou compléments à imprimer), puis flashcards/quiz, puis TD/devoirs/examen quand ils seront fournis.
+- 2026-11-29 (Claude Sonnet 5.5, session 2) : l'étudiant a choisi le **PDF complet** (« modifie juste le strict nécessaire »). Création du générateur `tools/build_pdfs.py` (+ `tools/slide.css`, `tools/paginate.js`, `tools/mermaid.json`). Il lit `complements/*.md`, rend chaque section « Diapo N » en pages 960x720 px (= 720x540 pt, comme les diapos), puis les insère après la diapo N du PDF d'origine. Sont exclus des PDF : les sections « doublons » et les « Auto-test » (ce ne sont pas des trous des diapos). Premier jet : 6 PDF générés (chap. 1 à 5, chap. 6 et 7) + un PDF combiné de 178 pages.
+
+## 8. Pipeline des PDF complétés (à lire avant de toucher aux PDF)
+
+**Règle absolue : les PDF d'origine de l'enseignant et les PDF complétés ne vont JAMAIS dans le dépôt** (dépôt public ; `.gitignore` bloque `*.pdf`). Les PDF complétés sont envoyés à l'étudiant dans la conversation (outil d'envoi de fichiers). Dans le dépôt, on ne versionne que le code et les compléments en markdown.
+
+**Régénérer les PDF** (l'étudiant doit ré-attacher `cours.zip` ; le dézipper dans un dossier vide) :
+
+```bash
+python3 tools/build_pdfs.py --cours <dossier des PDF dézippés> --out <dossier de sortie>          # tout
+python3 tools/build_pdfs.py --cours <...> --out <...> --only 5                                    # un seul chapitre (1 à 6 ; 6 = « Chap. 6 et 7 »)
+```
+
+Dépendances (déjà présentes dans l'environnement Claude) : Python `markdown`, `pypdf`, `playwright` + Chromium, `mmdc` (Mermaid CLI), polices Montserrat et DejaVu. Une génération complète prend ~20 s.
+
+**Comment ça marche**
+- Chaque section `## Diapo N : titre` de `complements/chapX-*.md` devient une ou plusieurs pages de complément. « Diapos 3 et 4 » s'insère après la **dernière** diapo citée. Les sections sans numéro de diapo sont placées par la table `CHAPTERS[...]["after"]` de `build_pdfs.py` (chap. 6 : exemple 3 caméra et mini-projet Flask, après la diapo 11).
+- Sont ignorées : titres contenant « doublon », sections « Auto-test ».
+- La ligne `**Problème :** ...` d'une section devient la légende italique sous le bandeau ; la ligne seule `**À ajouter :**` est supprimée.
+- Les blocs ```` ```mermaid ```` sont rendus en SVG par `mmdc` (cache dans `build/svg/`, ignoré par git), les formules `$$...$$` ne gèrent que `\overline`, `\cdot`, `\qquad`.
+- La pagination est automatique (`paginate.js`) : listes coupées par élément, tableaux par ligne (en-tête répété), code par ligne, titres jamais orphelins.
+- Pour changer un texte dans le PDF : modifier le `.md`, relancer le script. Ne jamais éditer le HTML généré.
+
+**Marge pour les compléments** : les `.md` doivent rester « prêts à coller sur la diapo » (phrases courtes). Une liste ou un tableau doit être précédé d'une ligne vide ou d'une ligne de texte ; les sous-listes s'indentent avec 2 ou 4 espaces.
+
+**État (fin de session 2)** : générateur écrit et testé ; 6 PDF produits. Contrôle visuel fait sur le chap. 1 (corrigé : listes collées aux paragraphes). **À faire** : contrôle visuel des chap. 2 à 6 et 7, puis envoi des PDF à l'étudiant s'il ne les a pas déjà reçus (voir journal ci-dessus pour la date).

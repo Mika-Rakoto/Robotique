@@ -1,6 +1,7 @@
-__pycache__/
-*.pyc
 # Supports de cours de l enseignant : ne jamais les versionner (depot public)
 *.pdf
-cours/
+*.pyc
+__pycache__/
+build/
 cours.zip
+cours/
