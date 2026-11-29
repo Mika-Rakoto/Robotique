@@ -1,0 +1,123 @@
+# Passage de relais : compléments du cours « Introduction à l'automatisme et à la robotique »
+
+> **À lire en premier par tout Claude qui reprend ce travail.**
+> L'étudiant est sur le forfait gratuit : plusieurs Claude se relaient. Tout l'état du travail vit dans ce dépôt, pas dans les conversations.
+
+## 1. Contexte et demande
+
+- Cours : TC-IOT, L1 Ingénierie Informatique. 7 chapitres de diapos (PDF) + un support de cours + les notes manuscrites mises au propre.
+- Langue de travail : **français**.
+- Demande de l'étudiant : dans les PDF, certaines parties **manquent** (diapos « Fonctionnement : » vides, images sans légende, code sans explication, chapitres sans exercice résolu). D'autres zones sont **floues ou illisibles** (schémas flous, texte minuscule, schéma tronqué). Il faut **rédiger le contenu manquant**, de façon **logique, précise et déterminée** (pas de généralités vagues), puis le ranger ici pour que le Claude suivant continue.
+- Cible : un étudiant de L1 qui programme déjà en C et en Python. Le niveau doit rester L1, avec des définitions nettes, des exemples chiffrés et du code qui fonctionne.
+
+## 2. Fichiers sources (NON versionnés)
+
+Les 8 PDF d'origine sont dans une archive `cours.zip` jointe par l'étudiant dans sa conversation :
+
+`Automatisme - Chap. 1.pdf` (18 p.), `Chap. 2` (18 p.), `Chap. 3` (12 p.), `Chap. 4` (14 p.), `Chap. 5` (14 p.), `Chap. 6 et 7` (14 p.), `Automatisme_Robotique_Noteshelf.pdf` (17 p., notes manuscrites, chap. 1 à 3 pour l'instant) et `Cours TC-IOT.pdf` (support de cours, 19 p. : s'arrête au chapitre 7, les TD/devoirs/examen annoncés n'y sont pas).
+
+- **Ne pas committer ces PDF** : le dépôt est public et ce sont les supports de l'enseignant.
+- Si les PDF ne sont pas accessibles dans votre conversation, demandez à l'étudiant de ré-attacher le zip. Ce fichier contient un inventaire diapo par diapo qui suffit pour travailler.
+- Les diapos sont en grande partie des images : `pdftotext` ne voit presque rien. Pour voir une diapo : `pdftoppm -jpeg -r 110 -f N -l N fichier.pdf sortie`, puis la lire. Pour un survol : planches-contact de 9 diapos à 520 px de large (peu coûteux en jetons).
+
+## 3. Conventions des fichiers de compléments
+
+Un fichier par chapitre dans `complements/`. Pour chaque diapo concernée :
+
+```
+## Diapo N : Titre de la diapo
+**Problème :** manquant | flou | incorrect | doublon
+**À ajouter / à corriger :** contenu prêt à coller sur la diapo (français, phrases courtes)
+```
+
+Règles :
+- Numéro de diapo = numéro de page du PDF du chapitre.
+- Distinguer **Complément** (ajout pédagogique) et **Correction** (erreur ou incohérence dans la source).
+- Schémas : Mermaid (rendu natif sur GitHub) ou tableaux. Pas d'images binaires lourdes.
+- Code : Arduino dans `arduino/<nom>/<nom>.ino` (le dossier porte le même nom que le `.ino`), Python Raspberry Pi dans `raspberry/`. Il doit être cohérent avec les exemples du cours (mêmes broches, même style).
+- Chiffres vérifiables (formules, valeurs de composants). Si un point n'est pas certain, écrire `(à vérifier)` plutôt qu'inventer.
+- Ne pas recopier longuement le texte de l'enseignant : reformuler et compléter.
+- Commits en français, petits et fréquents. Suivre l'attribution (`Co-Authored-By`, lien de session) demandée par votre propre session.
+
+## 4. État d'avancement
+
+| Chap. | Fichier | Statut |
+|---|---|---|
+| 1 | `complements/chap1-definitions-automatisme.md` | ⬜ à faire |
+| 2 | `complements/chap2-architecture-systemes.md` | ⬜ à faire |
+| 3 | `complements/chap3-robotique.md` | ⬜ à faire |
+| 4 | `complements/chap4-programmation.md` | ⬜ à faire |
+| 5 | `complements/chap5-arduino.md` + `arduino/` | ⬜ à faire |
+| 6 | `complements/chap6-raspberry-pi.md` + `raspberry/` | ⬜ à faire |
+| 7 | `complements/chap7-nouvelles-approches.md` | ⬜ à faire |
+
+## 5. Inventaire des trous, diapo par diapo
+
+### Chap. 1 (18 diapos)
+- [ ] 10 : schéma de la structure d'un système automatisé flou
+- [ ] 11 : boucle ouverte, « Fonctionnement : » vide + schéma flou
+- [ ] 12 : boucle fermée, « Fonctionnement : » vide + schéma flou et tronqué (« propreté désirée » coupé)
+- [ ] 14 : tableau de 37 modules sans légende ni explication (mélange capteurs et actionneurs)
+- [ ] 15 : pré-actionneurs : images sans texte
+- [ ] 16 : actionneurs : image sans texte (légendes en partie en arabe)
+- [ ] 18 : PID, feedback, top-down, bottom-up et API cités mais jamais définis
+- Correction : le servomoteur est un **actionneur** (le cahier le range à tort sous pré-actionneurs)
+
+### Chap. 2 (18 diapos)
+- [ ] 3-4 : logique séquentielle sans exemple ni bascules ; « circuits usuels » (additionneur, multiplexeur…) cités sans contenu
+- [ ] absente : méthode des tableaux de Karnaugh (citée en 4 et 8)
+- [ ] 6 : lois de De Morgan absentes
+- [ ] 11 : règles du GRAFCET en texte minuscule ; règle 5 absente
+- [ ] 12 : feu piéton : étapes numérotées 1-2-3 mais « retour à l'étape 0 » (correction)
+- [ ] 14-15 : schémas d'un API sans explication
+- [ ] 16 : langages de programmation des API absents
+- Doublons : 2 et 18 (sommaires)
+
+### Chap. 3 (12 diapos)
+- [ ] 2-3 : doublons du chap. 2 (API)
+- [ ] 7 : 9 photos de robots sans explication (fautes de légende : « Rumba », « Riba »)
+- [ ] 9 : degrés de liberté, image annotée illisible, pas d'exemple chiffré
+- [ ] 10 : tableau des capteurs sans principe de fonctionnement
+- [ ] 11 : cinématique sans figure ni formule
+
+### Chap. 4 (14 diapos)
+- [ ] 2 : doublon (« À retenir » du chap. 3)
+- [ ] 10 : pseudocode sans explication
+- [ ] 11 : machine à états finis, schéma flou, pas de table de transitions
+- [ ] 12 : ROS sans exemple concret
+- [ ] 13 : suivi de ligne sans table de vérité ni code
+
+### Chap. 5 (14 diapos)
+- [ ] 3-5 : architecture du microcontrôleur, diagramme de l'ATmega328 (illisible), carte Uno : schémas sans légende
+- [ ] 7 : famille Arduino sans explication (légendes douteuses)
+- [ ] 8 : IDE et structure d'un programme sans explication
+- [ ] 9-10 : LED sans calcul de résistance ni explication du câblage
+- [ ] 11-12 : HC-SR04 sans câblage ni explication du calcul de distance
+- [ ] 13 : servomoteur sans câblage (commentaire « broche PWM » imprécis)
+- [ ] 14 : mini-projet : cahier des charges seul ; manque câblage L298N, algorithme, code complet
+
+### Chap. 6 et 7 (14 diapos)
+- [ ] 2 : doublon du chap. 5 (mini-projet)
+- [ ] 4-5 : caractéristiques du Raspberry Pi illisibles (fond sombre, texte anglais)
+- [ ] 6 : carte annotée en anglais
+- [ ] 8 : famille Raspberry Pi sans explication
+- [ ] 9 : brochage GPIO illisible (il faut un tableau des 40 broches)
+- [ ] 10-11 : LED et bouton sans schéma de câblage
+- [ ] absent des diapos mais présent dans le support : exemple 3 (caméra/OpenCV) et mini-projet « robot piloté via serveur web (Flask) »
+- [ ] 13 : 6 images sans texte (IA embarquée, cobots, swarm, soft robotics, IoT, digital twin)
+
+### Hors périmètre actuel
+- TD 1 à 4, devoirs 1 et 2, examen type : annoncés dans le sommaire du support mais **absents des PDF**. Demander à l'étudiant de les envoyer.
+- Le fichier Noteshelf ne couvre que les chap. 1 à 3 (le chap. 4 est « en cours »).
+
+## 6. Prochaines étapes (dans l'ordre)
+
+1. Rédiger les chapitres restants du tableau de la section 4.
+2. Relecture croisée : cohérence des broches, des formules et du vocabulaire entre chapitres.
+3. Demander à l'étudiant quel format final il veut pour les diapos complétées (PDF complet, PPTX, ou compléments à imprimer).
+4. Flashcards interactives et quiz progressif à partir des compléments.
+5. Traiter les TD/devoirs/examen quand ils sont fournis.
+
+## 7. Journal
+
+- 2026-11-29 (Claude Sonnet 5.5) : lecture des 8 PDF, inventaire visuel de toutes les diapos, création de ce dossier de relais.
