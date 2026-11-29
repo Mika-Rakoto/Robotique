@@ -45,8 +45,8 @@ Règles :
 |---|---|---|
 | 1 | `complements/chap1-definitions-automatisme.md` | ✅ fait |
 | 2 | `complements/chap2-architecture-systemes.md` | ✅ fait (inclut un feu piéton en C) |
-| 3 | `complements/chap3-robotique.md` | ⬜ à faire |
-| 4 | `complements/chap4-programmation.md` | ⬜ à faire |
+| 3 | `complements/chap3-robotique.md` | ✅ fait (formules vérifiées par calcul) |
+| 4 | `complements/chap4-programmation.md` | ✅ fait |
 | 5 | `complements/chap5-arduino.md` + `arduino/` | ⬜ à faire |
 | 6 | `complements/chap6-raspberry-pi.md` + `raspberry/` | ⬜ à faire |
 | 7 | `complements/chap7-nouvelles-approches.md` | ⬜ à faire |
@@ -74,18 +74,18 @@ Règles :
 - Doublons : 2 et 18 (sommaires)
 
 ### Chap. 3 (12 diapos)
-- [ ] 2-3 : doublons du chap. 2 (API)
-- [ ] 7 : 9 photos de robots sans explication (fautes de légende : « Rumba », « Riba »)
-- [ ] 9 : degrés de liberté, image annotée illisible, pas d'exemple chiffré
-- [ ] 10 : tableau des capteurs sans principe de fonctionnement
-- [ ] 11 : cinématique sans figure ni formule
+- [x] 2-3 : doublons du chap. 2 (API)
+- [x] 7 : 9 photos de robots sans explication (fautes de légende : « Rumba », « Riba »)
+- [x] 9 : degrés de liberté, image annotée illisible, pas d'exemple chiffré
+- [x] 10 : tableau des capteurs sans principe de fonctionnement
+- [x] 11 : cinématique sans figure ni formule
 
 ### Chap. 4 (14 diapos)
-- [ ] 2 : doublon (« À retenir » du chap. 3)
-- [ ] 10 : pseudocode sans explication
-- [ ] 11 : machine à états finis, schéma flou, pas de table de transitions
-- [ ] 12 : ROS sans exemple concret
-- [ ] 13 : suivi de ligne sans table de vérité ni code
+- [x] 2 : doublon (« À retenir » du chap. 3)
+- [x] 10 : pseudocode sans explication
+- [x] 11 : machine à états finis, schéma flou, pas de table de transitions
+- [x] 12 : ROS sans exemple concret
+- [x] 13 : suivi de ligne sans table de vérité ni code
 
 ### Chap. 5 (14 diapos)
 - [ ] 3-5 : architecture du microcontrôleur, diagramme de l'ATmega328 (illisible), carte Uno : schémas sans légende
@@ -122,3 +122,4 @@ Règles :
 
 - 2026-11-29 (Claude Sonnet 5.5) : lecture des 8 PDF, inventaire visuel de toutes les diapos, création de ce dossier de relais.
 - 2026-11-29 (Claude Sonnet 5.5) : chapitres 1 et 2 rédigés et poussés.
+- 2026-11-29 (Claude Sonnet 5.5) : chapitres 3 et 4 rédigés. **Brochage de référence du mini-projet (chap. 5) : L298N ENA=5, IN1=2, IN2=4, ENB=6, IN3=7, IN4=8 ; HC-SR04 TRIG=9, ECHO=10 ; capteurs IR de ligne 11 et 12.** Le chap. 4 y renvoie : le chap. 5 doit définir `initMoteurs()`, `avancer()`, `reculer()`, `tournerGauche()`, `tournerDroite()`, `arreter()`.
